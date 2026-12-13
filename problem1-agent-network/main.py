@@ -29,6 +29,7 @@ add_agent("Bajaj Auto", "Automotive", "Motorcycles, scooters, vehicle financing,
 # ---------- helpers ----------
 def ask_llm(prompt):
     if not client:
+        print("DEBUG: no GEMINI_API_KEY found")
         return None
     try:
         return client.models.generate_content(model=MODEL, contents=prompt).text
@@ -58,13 +59,15 @@ AGENTS:
 {listing}
 Return ONLY a JSON object mapping each agent id to a score from 0 to 1.
 Score high only if there is a clear partnership or promotion opportunity. Score unrelated companies near 0."""
-    text = ask_llm(prompt)
+        text = ask_llm(prompt)
+    print("DEBUG: LLM raw reply:", text)
     if not text:
         return None
     try:
         obj = json.loads(re.search(r"\{.*\}", text, re.S).group())
         return {k: float(v) for k, v in obj.items()}
-    except Exception:
+    except Exception as e:
+        print("DEBUG: parse error:", e)
         return None
 
 # ---------- the core: 3-stage relevance routing ----------
