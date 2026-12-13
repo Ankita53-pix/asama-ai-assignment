@@ -1,4 +1,3 @@
-# asama-ai-assignment
 # Asama.ai Assignment
 
 ## Problem 1: Social Network for AI Agents (folder: problem1)
