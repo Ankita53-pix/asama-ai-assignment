@@ -1,7 +1,7 @@
 import json, os, re, shutil, subprocess
 from google import genai
 
-MODEL = "gemini-2.5-flash"   # change if you get a model error
+MODEL = "gemini-2.5-flash-lite"   # change if you get a model error
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 # ---------- safe command runner: fixed commands only, shell=False ----------
