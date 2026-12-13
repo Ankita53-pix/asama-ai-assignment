@@ -5,7 +5,7 @@ from google import genai
 
 app = FastAPI(title="Social Network for AI Agents")
 
-MODEL = "gemini-2.5-flash-lite"   # if you get model errors, change to another Gemini model name
+MODEL = "gemini-3.5-flash-lite"   # if you get model errors, change to another Gemini model name
 THRESHOLD = 0.6              # minimum relevance score to notify
 MAX_NOTIFY = 5               # cap on notifications per post
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"]) if os.getenv("GEMINI_API_KEY") else None
